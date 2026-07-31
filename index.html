@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Girlfriend Day!</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 { color: #e91e63; }
+        p { color: #555; line-height: 1.6; }
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #e91e63;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background-color: #d81b60; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="wishCard">
+        <h1 id="title">Happy Girlfriend Day! 💕</h1>
+        <p id="message">To the most special person, wishing you all the love and happiness!</p>
+        <p id="senderTag"></p>
+
+        <!-- Form for creating a new link -->
+        <div id="createSection" class="hidden">
+            <hr style="margin: 20px 0;">
+            <h3>Create your own wish:</h3>
+            <input type="text" id="recipientInput" placeholder="Her Name">
+            <input type="text" id="senderInput" placeholder="Your Name">
+            <br>
+            <button onclick="generateLink()">Generate Link</button>
+            <p id="generatedUrl" style="word-break: break-all; font-size: 0.9em;"></p>
+        </div>
+    </div>
+
+    <script>
+        // Extract query parameters from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const name = urlParams.get('name');
+        const sender = urlParams.get('from');
+
+        const titleEl = document.getElementById('title');
+        const senderTagEl = document.getElementById('senderTag');
+        const createSection = document.getElementById('createSection');
+
+        // Personalize content if parameters exist
+        if (name) {
+            titleEl.innerText = `Happy Girlfriend Day, ${name}! 💕`;
+        }
+        if (sender) {
+            senderTagEl.innerText = `— With love from ${sender}`;
+        }
+
+        // Show creation form if it's the main page or edit mode
+        if (!name || window.location.pathname.includes('/edit')) {
+            createSection.classList.remove('hidden');
+        }
+
+        function generateLink() {
+            const recipient = document.getElementById('recipientInput').value.trim();
+            const senderName = document.getElementById('senderInput').value.trim();
+            
+            if (!recipient) {
+                alert('Please enter a name!');
+                return;
+            }
+
+            const baseUrl = window.location.origin + window.location.pathname;
+            const newUrl = `${baseUrl}?name=${encodeURIComponent(recipient)}&from=${encodeURIComponent(senderName)}`;
+            
+            document.getElementById('generatedUrl').innerHTML = `
+                Shareable Link:<br>
+                <a href="${newUrl}" target="_blank">${newUrl}</a>
+            `;
+        }
+    </script>
+</body>
+</html>
